@@ -312,14 +312,18 @@ body.menu-open { overflow: hidden; }
 
 /* 6. Footer */
 .footer { background: var(--night); color: var(--night-ink); padding-block: clamp(4rem, 8vw, 6rem) 2rem; }
-.footer-top { display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem; padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+.footer-top { display: grid; grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 2.5vw, 2.5rem); padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255,255,255,.1); }
 .footer .wordmark { color: #FFFFFF; }
 .footer-brand { display: grid; gap: 1.4rem; align-content: start; max-width: 34ch; }
 .footer-brand p { color: var(--night-muted); font-size: var(--t-sm); }
-.footer h4 { margin: 0 0 1.2rem; font: 600 var(--t-xs)/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #FFFFFF; }
-.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
-.footer ul a { text-decoration: none; font-size: var(--t-sm); color: var(--night-ink); transition: color .3s; }
-.footer ul a:hover { color: var(--sun); }
+.footer-col { border-top: 1px solid rgba(230,196,135,.22); padding-top: 1.6rem; min-width: 0; }
+.footer h4 { margin: 0 0 1.4rem; display: flex; align-items: center; gap: .7rem; font: italic 500 1.3rem/1 var(--serif); letter-spacing: 0; color: var(--sun); }
+.footer h4::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--sun); transform: rotate(45deg); opacity: .8; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.footer-col a { text-decoration: none; font-size: .95rem; color: var(--night-muted); display: inline-flex; align-items: center; gap: .5rem; transition: color .3s var(--ease), transform .3s var(--ease); }
+.footer-col a::after { content: "→"; font-size: .85em; color: var(--sun); opacity: 0; transform: translateX(-6px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.footer-col a:hover { color: var(--night-ink); transform: translateX(3px); }
+.footer-col a:hover::after { opacity: 1; transform: translateX(0); }
 .socials { display: flex; gap: .5rem; }
 .socials a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; color: var(--night-ink); transition: background-color .3s, color .3s, border-color .3s; }
 .socials a:hover { background: var(--sun); color: #0B0D0F; border-color: var(--sun); }
@@ -333,7 +337,7 @@ body.menu-open { overflow: hidden; }
 .credits li { font-size: .78rem; color: var(--night-muted); }
 .credits a { color: var(--night-ink); }
 @media (max-width: 1000px) { .footer-top { grid-template-columns: repeat(4, minmax(0, 1fr)); } .footer-brand { grid-column: 1 / -1; } }
-@media (max-width: 620px) { .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } .footer h4 { font-size: 1.15rem; } }
 
 /* Scroll reveal: visible at rest; only elements below the fold get a short lift when they enter */
 .reveal { transition: transform 1s var(--ease), opacity 1s var(--ease); }
@@ -542,7 +546,7 @@ body.menu-open { overflow: hidden; }
           <a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15V3Z"/></svg></a>
         </div>
       </div>
-      <div>
+      <div class="footer-col">
         <h4>Explore</h4>
         <ul>
           <li><a href="#discover">Food and pizza</a></li>
@@ -551,7 +555,7 @@ body.menu-open { overflow: hidden; }
           <li><a href="#discover">Day trips</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-col">
         <h4>Plan</h4>
         <ul>
           <li><a href="#itinerary">Three-day itinerary</a></li>
@@ -560,7 +564,7 @@ body.menu-open { overflow: hidden; }
           <li><a href="#plan">Best time to visit</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-col">
         <h4>Resources</h4>
         <ul>
           <li><a href="#plan">Transport map</a></li>
@@ -569,7 +573,7 @@ body.menu-open { overflow: hidden; }
           <li><a href="#plan">Travel FAQ</a></li>
         </ul>
       </div>
-      <div>
+      <div class="footer-col">
         <h4>Legal</h4>
         <ul>
           <li><a href="#home">Privacy</a></li>
