@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Napoli Out Loud</title>
+<script>try { var t = localStorage.getItem('napoli-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A visitor's guide to Napoli, Italy: what to eat, see and do, and how to spend three days in the city.">
@@ -43,20 +44,37 @@
   --gr: max(16px, env(safe-area-inset-right, 0px));
   --ease: cubic-bezier(.2,.7,.1,1);
 }
+/* Dark theme: oxblood night and candlelit gold, like a trattoria after dark */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0E1114;
-    --sun-on-paper: var(--sun); --paper-2: #151A1E; --ink: #ECEDED; --muted: #9AA1A8; --line: #252B30;
-    --sea: #9CC0E0; --gold: #D4A85C; --night: #070809; --night-ink: #D9DCDE; --night-muted: #8B9298;
-    color-scheme: dark;
+  --paper: #170908; --paper-2: #210E0C; --ink: #F2E7D8; --muted: #BFA993; --line: #3B211C;
+  --sea: #D9B77E; --gold: #CFA868; --night: #0D0504; --night-ink: #E8DCCB; --night-muted: #A8927C;
+  --sun-on-paper: var(--sun);
+  color-scheme: dark;
   }
+  :root:not([data-theme="light"]) body { background-image: radial-gradient(900px 640px at 92% 6%, rgba(122,24,30,.30), transparent 70%), radial-gradient(820px 720px at 0% 42%, rgba(122,24,30,.18), transparent 70%), radial-gradient(900px 640px at 100% 74%, rgba(122,24,30,.22), transparent 70%); }
+  :root:not([data-theme="light"]) .itinerary { background: linear-gradient(180deg, #1C0B0A 0%, var(--paper-2) 50%, #1C0B0A 100%); }
+  :root:not([data-theme="light"]) .feature figure { outline: 1px solid rgba(207,168,104,.32); outline-offset: 10px; }
+  :root:not([data-theme="light"]) .cta { background: #2A0D0B; }
+  :root:not([data-theme="light"]) .cta-media::after { background: linear-gradient(90deg, rgba(28,8,7,.94) 0%, rgba(40,10,9,.76) 45%, rgba(40,10,9,.18) 100%); }
+  :root:not([data-theme="light"]) .nav.solid { box-shadow: inset 0 -1px 0 rgba(207,168,104,.2); }
+  :root:not([data-theme="light"]) .socials a { border-color: rgba(207,168,104,.32); }
+  :root:not([data-theme="light"]) .footer-top { border-bottom-color: rgba(207,168,104,.16); }
 }
 :root[data-theme="dark"] {
-  --paper: #0E1114;
-  --sun-on-paper: var(--sun); --paper-2: #151A1E; --ink: #ECEDED; --muted: #9AA1A8; --line: #252B30;
-  --sea: #9CC0E0; --gold: #D4A85C; --night: #070809; --night-ink: #D9DCDE; --night-muted: #8B9298;
+  --paper: #170908; --paper-2: #210E0C; --ink: #F2E7D8; --muted: #BFA993; --line: #3B211C;
+  --sea: #D9B77E; --gold: #CFA868; --night: #0D0504; --night-ink: #E8DCCB; --night-muted: #A8927C;
+  --sun-on-paper: var(--sun);
   color-scheme: dark;
 }
+:root[data-theme="dark"] body { background-image: radial-gradient(900px 640px at 92% 6%, rgba(122,24,30,.30), transparent 70%), radial-gradient(820px 720px at 0% 42%, rgba(122,24,30,.18), transparent 70%), radial-gradient(900px 640px at 100% 74%, rgba(122,24,30,.22), transparent 70%); }
+:root[data-theme="dark"] .itinerary { background: linear-gradient(180deg, #1C0B0A 0%, var(--paper-2) 50%, #1C0B0A 100%); }
+:root[data-theme="dark"] .feature figure { outline: 1px solid rgba(207,168,104,.32); outline-offset: 10px; }
+:root[data-theme="dark"] .cta { background: #2A0D0B; }
+:root[data-theme="dark"] .cta-media::after { background: linear-gradient(90deg, rgba(28,8,7,.94) 0%, rgba(40,10,9,.76) 45%, rgba(40,10,9,.18) 100%); }
+:root[data-theme="dark"] .nav.solid { box-shadow: inset 0 -1px 0 rgba(207,168,104,.2); }
+:root[data-theme="dark"] .socials a { border-color: rgba(207,168,104,.32); }
+:root[data-theme="dark"] .footer-top { border-bottom-color: rgba(207,168,104,.16); }
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
@@ -116,7 +134,7 @@ img { display: block; max-width: 100%; }
 .nav.solid { background: color-mix(in srgb, var(--paper) 52%, transparent); color: var(--ink); border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 -1px 0 rgba(255,255,255,.25); }
 .nav-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; gap: 1rem; }
 .wordmark { justify-self: start; text-decoration: none; display: inline-flex; align-items: baseline; gap: .6rem; white-space: nowrap; }
-@media (max-width: 420px) { .wordmark b { font-size: 1.35rem; letter-spacing: .1em; } .wordmark i { font-size: 1.15rem; } }
+@media (max-width: 420px) { .wordmark { gap: .45rem; } .wordmark b { font-size: 1.25rem; letter-spacing: .08em; } .wordmark i { font-size: 1.05rem; } #menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .menu-btn { padding-left: .5rem; } }
 .wordmark b { font-family: var(--serif); font-weight: 600; font-size: 1.65rem; letter-spacing: .14em; }
 .wordmark i { font-family: var(--serif); font-size: 1.4rem; color: var(--sun); }
 .nav-links { display: flex; gap: 2.4rem; list-style: none; margin: 0; padding: 0; }
@@ -125,6 +143,10 @@ img { display: block; max-width: 100%; }
 .nav-links a:hover::after, .nav-links a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
 .nav.solid .wordmark i, body.menu-open .nav .wordmark i { color: var(--sun-on-paper); }
 .nav-cta { justify-self: end; padding: .95rem 1.3rem; }
+.nav-actions { justify-self: end; display: flex; align-items: center; gap: 1rem; }
+.theme-btn { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: transparent; color: inherit; cursor: pointer; transition: background-color .3s, border-color .3s; }
+.theme-btn:hover { background: color-mix(in srgb, currentColor 12%, transparent); border-color: currentColor; }
+.theme-btn svg { width: 18px; height: 18px; }
 .menu-btn { display: none; justify-self: end; background: none; border: 0; color: inherit; cursor: pointer; padding: .75rem 0 .75rem .75rem; font: 600 var(--t-xs)/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; align-items: center; gap: .75rem; }
 .menu-btn .bars { width: 26px; height: 9px; position: relative; }
 .menu-btn .bars::before, .menu-btn .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform .35s var(--ease), top .35s var(--ease); }
@@ -147,6 +169,10 @@ img { display: block; max-width: 100%; }
 @media (max-width: 900px) {
   .nav-links, .nav-cta { display: none; }
   .menu-btn { display: inline-flex; grid-column: 3; }
+  .nav-inner { grid-template-columns: 1fr auto; }
+  .nav-inner > nav { display: none; }
+  .nav-actions { gap: .5rem; }
+  .theme-btn { width: 36px; height: 36px; }
   .nav-inner { height: 68px; }
 }
 body.menu-open .nav { background: var(--paper); color: var(--ink); border-bottom-color: var(--line); }
@@ -328,8 +354,11 @@ body.menu-open { overflow: hidden; }
         <li><a href="#plan">Plan</a></li>
       </ul>
     </nav>
+    <div class="nav-actions">
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode"></button>
     <a href="#plan" class="btn nav-cta"><span>Plan your visit</span></a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer"><span id="menu-label">Menu</span><span class="bars" aria-hidden="true"></span></button>
+    </div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -620,5 +649,23 @@ body.menu-open { overflow: hidden; }
     });
     setTimeout(function () { items.forEach(function (el) { el.classList.remove('pre'); }); }, 5000);
   }
+})();
+
+/* Theme toggle */
+(function () {
+  var b = document.getElementById('theme-btn');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+  function isDark() { var t = document.documentElement.dataset.theme; return t ? t === 'dark' : mq.matches; }
+  function paint() { var d = isDark(); b.innerHTML = d ? sun : moon; b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); }
+  b.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('napoli-theme', next); } catch (e) {}
+    paint();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', paint);
+  paint();
 })();
 </script>
