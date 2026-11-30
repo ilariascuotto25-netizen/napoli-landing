@@ -337,11 +337,41 @@ body.menu-open { overflow: hidden; }
 .credits li { font-size: .78rem; color: var(--night-muted); }
 .credits a { color: var(--night-ink); }
 @media (max-width: 1000px) { .footer-top { grid-template-columns: repeat(4, minmax(0, 1fr)); } .footer-brand { grid-column: 1 / -1; } }
-@media (max-width: 620px) { .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } .footer h4 { font-size: 1.15rem; } }
+@media (max-width: 620px) { .footer-top { grid-template-columns: 1fr; row-gap: 2rem; } .footer h4 { font-size: 1.15rem; margin-bottom: 1rem; } .footer ul { gap: .8rem; } }
 
 /* Scroll reveal: visible at rest; only elements below the fold get a short lift when they enter */
 .reveal { transition: transform 1s var(--ease), opacity 1s var(--ease); }
 .reveal.pre { transform: translateY(28px); opacity: .001; }
+
+/* Mobile refinements */
+@media (max-width: 700px) {
+  html { scroll-padding-top: 68px; }
+  .nav-inner { height: 60px; gap: .5rem; }
+  .wordmark { gap: .4rem; }
+  .wordmark b { font-size: 1.2rem; letter-spacing: .1em; }
+  .wordmark i { font-size: 1rem; }
+  .theme-btn { width: 34px; height: 34px; }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .menu-btn { padding: .6rem 0 .6rem .4rem; }
+
+  .hero-content { padding-top: 104px; }
+  .hero-meta { grid-template-columns: 1fr; row-gap: 0; padding-top: .25rem; }
+  .hero-meta div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0 .8rem 2rem; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .hero-meta div:last-child { border-bottom: 0; }
+  .hero-meta div::before { top: 50%; width: 1.3rem; height: 1.3rem; transform: translateY(-50%); }
+  .hero-meta dt { font-size: .68rem; letter-spacing: .16em; }
+  .hero-meta dd { font-size: 1.05rem; text-align: right; }
+
+  .btn { box-sizing: border-box; min-height: 44px; padding: .9rem 1.1rem; font-size: .7rem; letter-spacing: .12em; gap: .6rem; }
+  .btn .arrow { width: 18px; }
+  .btn:hover .arrow { width: 24px; }
+  .hero-actions { gap: .6rem; }
+  .cta .btn { padding: 1rem 1.3rem; }
+}
+@media (max-width: 400px) {
+  .btn { padding: .85rem .95rem; letter-spacing: .1em; }
+  .hero-actions .btn .arrow { display: none; }
+}
 </style>
 
 <a href="#main" class="btn btn-ink" style="position:fixed;left:-9999px;top:12px;z-index:100" onfocus="this.style.left='16px'" onblur="this.style.left='-9999px'">Skip to content</a>
